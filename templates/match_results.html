@@ -1,0 +1,224 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Vivaha AI - Matching Results</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f1f7;
+            margin: 0;
+            padding: 25px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: auto;
+        }
+
+        h1, h2 {
+            color: #792b65;
+        }
+
+        .summary {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+        }
+
+        .card {
+            background: white;
+            padding: 22px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+        }
+
+        .score {
+            font-size: 32px;
+            font-weight: bold;
+            color: #792b65;
+        }
+
+        .bar {
+            background: #eee;
+            height: 12px;
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 8px 0 18px;
+        }
+
+        .fill {
+            background: #792b65;
+            height: 12px;
+            border-radius: 10px;
+        }
+
+        .status {
+            color: #23834f;
+            font-weight: bold;
+        }
+
+        .button {
+            display: inline-block;
+            background: #792b65;
+            color: white;
+            text-decoration: none;
+            padding: 12px 22px;
+            border-radius: 7px;
+            margin: 15px 5px;
+        }
+
+        .missing {
+            color: #999;
+            font-style: italic;
+        }
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>VIVAHA AI</h1>
+    <h2>Compatibility Results</h2>
+
+    <div class="summary">
+
+        <h3>
+            Candidate:
+            {{ match_data.candidate_name }}
+        </h3>
+
+        <p>
+            Candidate ID:
+            {{ match_data.searched_candidate }}
+        </p>
+
+        <p>
+            Gender:
+            {{ match_data.candidate_gender }}
+        </p>
+
+        <p>
+            Total Compatible Profiles:
+            <strong>{{ match_data.total_matches }}</strong>
+        </p>
+
+    </div>
+
+    {% if match_data.results %}
+
+        {% for person in match_data.results %}
+
+            <div class="card">
+
+                <h2>
+                    {{ loop.index }}.
+                    {{ person.full_name }}
+                </h2>
+
+                <p>
+                    Candidate ID:
+                    {{ person.candidate_id }}
+                </p>
+
+                <p>
+                    Gender: {{ person.gender }}
+                </p>
+
+                <p>
+                    Age: {{ person.age }}
+                </p>
+
+                <div class="score">
+                    {{ "%.2f"|format(person.overall_score) }}%
+                </div>
+
+                <p class="status">
+                    {{ person.matching_status }}
+                </p>
+
+                <hr>
+
+                <h3>Personal Compatibility - 40%</h3>
+
+                {% if person.personal_score is not none %}
+                    <strong>
+                        {{ "%.2f"|format(person.personal_score) }}%
+                    </strong>
+
+                    <div class="bar">
+                        <div class="fill"
+                             style="width: {{ person.personal_score }}%">
+                        </div>
+                    </div>
+                {% else %}
+                    <p class="missing">Not available</p>
+                {% endif %}
+
+                <h3>Horoscope Compatibility - 30%</h3>
+
+                {% if person.horoscope_score is not none %}
+                    <strong>
+                        {{ "%.2f"|format(person.horoscope_score) }}%
+                    </strong>
+
+                    <div class="bar">
+                        <div class="fill"
+                             style="width: {{ person.horoscope_score }}%">
+                        </div>
+                    </div>
+                {% else %}
+                    <p class="missing">
+                        Horoscope information insufficient
+                    </p>
+                {% endif %}
+
+                <h3>AI Compatibility - 30%</h3>
+
+                <strong>
+                    {{ "%.2f"|format(person.ai_score) }}%
+                </strong>
+
+                <div class="bar">
+                    <div class="fill"
+                         style="width: {{ person.ai_score }}%">
+                    </div>
+                </div>
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="card">
+            <h3>No compatible profiles found.</h3>
+            <p>
+                There are currently no eligible opposite-gender
+                profiles available for comparison.
+            </p>
+        </div>
+
+    {% endif %}
+
+    <a class="button" href="/compatibility">
+        Test Another Candidate
+    </a>
+
+    <a class="button" href="/candidates">
+        Candidate Dashboard
+    </a>
+
+</div>
+
+</body>
+</html>

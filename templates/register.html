@@ -1,0 +1,536 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Candidate Registration - Vivaha AI</title>
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f7f3f8;
+            color: #333;
+        }
+
+        header {
+            background: #792b65;
+            color: white;
+            padding: 22px;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .section {
+            background: white;
+            padding: 25px;
+            margin-bottom: 22px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #ddd;
+        }
+
+        h2 { color: #792b65; }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 6px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 11px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        textarea { resize: vertical; }
+
+        .field { margin-bottom: 12px; }
+
+        .full { grid-column: 1 / -1; }
+
+        button {
+            background: #792b65;
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 7px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover { background: #5f2050; }
+
+        .secondary {
+            background: #555;
+            margin-left: 8px;
+        }
+
+        .message {
+            padding: 14px;
+            margin-bottom: 18px;
+            border-radius: 7px;
+            background: #ffe9e9;
+            color: #a00000;
+        }
+
+        .note {
+            color: #666;
+            font-size: 13px;
+        }
+
+        @media(max-width: 650px) {
+            .grid { grid-template-columns: 1fr; }
+            .full { grid-column: auto; }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Vivaha AI</h1>
+    <p>New Candidate Registration</p>
+</header>
+
+<div class="container">
+
+    <h2>Register a New Candidate</h2>
+
+    <p class="note">
+        Fields marked * are compulsory.
+        Candidate ID will be generated automatically after saving.
+    </p>
+
+    {% if error %}
+        <div class="message">{{ error }}</div>
+    {% endif %}
+
+    {% if success %}
+        <div class="section">
+            <h2>Registration Successful!</h2>
+            <p>Candidate ID: <strong>{{ success.candidate_id }}</strong></p>
+            <p>Name: {{ success.full_name }}</p>
+            <p>Your candidate information has been saved.</p>
+            <a href="{{ url_for('register') }}">Register another candidate</a>
+        </div>
+    {% endif %}
+
+    <form method="POST" action="{{ url_for('register') }}">
+
+        <!-- PERSONAL INFORMATION -->
+
+        <div class="section">
+            <h2>1. Personal Information</h2>
+
+            <div class="grid">
+
+                <div class="field">
+                    <label>Full Name *</label>
+                    <input type="text" name="full_name" required maxlength="150">
+                </div>
+
+                <div class="field">
+                    <label>Gender *</label>
+                    <select name="gender" required>
+                        <option value="">Select Gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Date of Birth *</label>
+                    <input type="date" name="date_of_birth"
+                           required max="{{ today }}">
+                </div>
+
+                <div class="field">
+                    <label>Height (cm)</label>
+                    <input type="number" name="height_cm"
+                           min="100" max="250" step="0.1">
+                </div>
+
+                <div class="field">
+                    <label>Education</label>
+                    <input type="text" name="education">
+                </div>
+
+                <div class="field">
+                    <label>Education Field</label>
+                    <input type="text" name="education_field">
+                </div>
+
+                <div class="field">
+                    <label>Occupation</label>
+                    <input type="text" name="occupation">
+                </div>
+
+                <div class="field">
+                    <label>Annual Salary (₹)</label>
+                    <input type="number" name="annual_salary"
+                           min="0" step="1000">
+                </div>
+
+                <div class="field">
+                    <label>City</label>
+                    <input type="text" name="city">
+                </div>
+
+                <div class="field">
+                    <label>State</label>
+                    <input type="text" name="state" value="Tamil Nadu">
+                </div>
+
+                <div class="field">
+                    <label>Country</label>
+                    <input type="text" name="country" value="India">
+                </div>
+
+                <div class="field">
+                    <label>Religion</label>
+                    <input type="text" name="religion">
+                </div>
+
+                <div class="field">
+                    <label>Community</label>
+                    <input type="text" name="community">
+                </div>
+
+                <div class="field">
+                    <label>Mother Tongue</label>
+                    <input type="text" name="mother_tongue">
+                </div>
+
+                <div class="field">
+                    <label>Family Type</label>
+                    <select name="family_type">
+                        <option value="">Select</option>
+                        <option>Nuclear</option>
+                        <option>Joint</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Marital Status</label>
+                    <select name="marital_status">
+                        <option>Never Married</option>
+                        <option>Divorced</option>
+                        <option>Widowed</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Family Values</label>
+                    <input type="text" name="family_values">
+                </div>
+
+                <div class="field">
+                    <label>Food Habit</label>
+                    <select name="food_habit">
+                        <option value="">Select</option>
+                        <option>Vegetarian</option>
+                        <option>Non-Vegetarian</option>
+                        <option>Eggetarian</option>
+                        <option>Vegan</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Smoking Habit</label>
+                    <select name="smoking_habit">
+                        <option value="">Select</option>
+                        <option>No</option>
+                        <option>Yes</option>
+                        <option>Occasionally</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Drinking Habit</label>
+                    <select name="drinking_habit">
+                        <option value="">Select</option>
+                        <option>No</option>
+                        <option>Yes</option>
+                        <option>Occasionally</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Personality</label>
+                    <input type="text" name="personality">
+                </div>
+
+                <div class="field full">
+                    <label>Hobbies</label>
+                    <textarea name="hobbies" rows="2"></textarea>
+                </div>
+
+                <div class="field full">
+                    <label>Career Goals</label>
+                    <textarea name="career_goals" rows="2"></textarea>
+                </div>
+
+                <div class="field full">
+                    <label>Relationship Expectations</label>
+                    <textarea name="relationship_expectations" rows="2"></textarea>
+                </div>
+
+                <div class="field">
+                    <label>Children Preference</label>
+                    <select name="children_preference">
+                        <option value="">Select</option>
+                        <option>Wants children</option>
+                        <option>Does not want children</option>
+                        <option>Undecided</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Relocation Preference</label>
+                    <select name="relocation_preference">
+                        <option value="">Select</option>
+                        <option>Open to relocation</option>
+                        <option>Not willing to relocate</option>
+                        <option>Depends on location</option>
+                    </select>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- PARTNER PREFERENCES -->
+
+        <div class="section">
+            <h2>2. Partner Preferences</h2>
+
+            <div class="grid">
+
+                <div class="field">
+                    <label>Minimum Preferred Age</label>
+                    <input type="number" name="min_age" min="18" max="100">
+                </div>
+
+                <div class="field">
+                    <label>Maximum Preferred Age</label>
+                    <input type="number" name="max_age" min="18" max="100">
+                </div>
+
+                <div class="field">
+                    <label>Minimum Height (cm)</label>
+                    <input type="number" name="min_height_cm" min="100" max="250">
+                </div>
+
+                <div class="field">
+                    <label>Maximum Height (cm)</label>
+                    <input type="number" name="max_height_cm" min="100" max="250">
+                </div>
+
+                <div class="field">
+                    <label>Preferred Education</label>
+                    <input type="text" name="preferred_education" value="Any">
+                </div>
+
+                <div class="field">
+                    <label>Preferred Occupation</label>
+                    <input type="text" name="preferred_occupation" value="Any">
+                </div>
+
+                <div class="field">
+                    <label>Minimum Salary (₹)</label>
+                    <input type="number" name="min_salary" min="0">
+                </div>
+
+                <div class="field">
+                    <label>Maximum Salary (₹)</label>
+                    <input type="number" name="max_salary" min="0">
+                </div>
+
+                <div class="field">
+                    <label>Preferred City</label>
+                    <input type="text" name="preferred_city" value="Any">
+                </div>
+
+                <div class="field">
+                    <label>Preferred State</label>
+                    <input type="text" name="preferred_state" value="Any">
+                </div>
+
+                <div class="field">
+                    <label>Preferred Country</label>
+                    <input type="text" name="preferred_country" value="India">
+                </div>
+
+                <div class="field">
+                    <label>Preferred Religion</label>
+                    <input type="text" name="preferred_religion" value="Any">
+                </div>
+
+                <div class="field">
+                    <label>Preferred Community</label>
+                    <input type="text" name="preferred_community" value="Any">
+                </div>
+
+                <div class="field">
+                    <label>Preferred Mother Tongue</label>
+                    <input type="text" name="preferred_mother_tongue" value="Any">
+                </div>
+
+                <div class="field">
+                    <label>Preferred Food Habit</label>
+                    <input type="text" name="preferred_food_habit" value="Any">
+                </div>
+
+                <div class="field">
+                    <label>Smoking Preference</label>
+                    <select name="smoking_preference">
+                        <option>No preference</option>
+                        <option>No</option>
+                        <option>Yes</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Drinking Preference</label>
+                    <select name="drinking_preference">
+                        <option>No preference</option>
+                        <option>No</option>
+                        <option>Yes</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Preferred Family Type</label>
+                    <input type="text" name="preferred_family_type" value="Any">
+                </div>
+
+                <div class="field">
+                    <label>Children Preference</label>
+                    <input type="text" name="preferred_children" value="Any">
+                </div>
+
+                <div class="field">
+                    <label>Preferred Relocation</label>
+                    <input type="text" name="preferred_relocation" value="Any">
+                </div>
+
+                <div class="field">
+                    <label>Preferred Personality</label>
+                    <input type="text" name="preferred_personality" value="Any">
+                </div>
+
+                <div class="field full">
+                    <label>Preferred Hobbies</label>
+                    <textarea name="preferred_hobbies" rows="2">Any</textarea>
+                </div>
+
+                <div class="field full">
+                    <label>Other Expectations</label>
+                    <textarea name="other_expectations" rows="3"></textarea>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- HOROSCOPE INFORMATION -->
+
+        <div class="section">
+            <h2>3. Horoscope / Jathagam Details</h2>
+
+            <p class="note">
+                Enter actual birth details for accurate future horoscope calculations.
+                Do not guess missing birth information.
+            </p>
+
+            <div class="grid">
+
+                <div class="field">
+                    <label>Birth Time</label>
+                    <input type="time" name="birth_time">
+                </div>
+
+                <div class="field">
+                    <label>Birth Place</label>
+                    <input type="text" name="birth_place">
+                </div>
+
+                <div class="field">
+                    <label>Birth Timezone</label>
+                    <input type="text" name="birth_timezone"
+                           value="Asia/Kolkata">
+                </div>
+
+                <div class="field">
+                    <label>Rasi</label>
+                    <input type="text" name="rasi">
+                </div>
+
+                <div class="field">
+                    <label>Nakshatra</label>
+                    <input type="text" name="nakshatra">
+                </div>
+
+                <div class="field">
+                    <label>Nakshatra Pada</label>
+                    <select name="pada">
+                        <option value="">Not provided</option>
+                        <option value="1">Pada 1</option>
+                        <option value="2">Pada 2</option>
+                        <option value="3">Pada 3</option>
+                        <option value="4">Pada 4</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label>Lagnam</label>
+                    <input type="text" name="lagnam">
+                </div>
+
+                <div class="field">
+                    <label>Sevvai Dosham</label>
+                    <select name="sevvai_dosham">
+                        <option>Not Assessed</option>
+                        <option>Present</option>
+                        <option>Absent</option>
+                        <option>Cancelled</option>
+                    </select>
+                </div>
+
+                <div class="field full">
+                    <label>Additional Horoscope Notes</label>
+                    <textarea name="horoscope_notes" rows="3"></textarea>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="section">
+            <button type="submit">Register Candidate</button>
+            <button type="reset" class="secondary">Clear Form</button>
+        </div>
+
+    </form>
+
+    <p style="text-align:center;">
+        <a href="{{ url_for('home') }}">Back to Home</a>
+    </p>
+
+</div>
+
+</body>
+</html>

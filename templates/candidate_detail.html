@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Candidate Details - Vivaha AI</title>
+<style>
+body{font-family:Arial;background:#f7f3f8;margin:0;color:#333}
+header{background:#792b65;color:white;padding:20px;text-align:center}
+.container{max-width:850px;margin:25px auto;padding:15px}
+.card{background:white;padding:22px;margin-bottom:18px;border-radius:12px;box-shadow:0 2px 9px #ddd}
+h2{color:#792b65}
+p{padding:7px;border-bottom:1px solid #eee}
+.btn{background:#792b65;color:white;padding:11px 17px;text-decoration:none;border-radius:6px;display:inline-block;margin:5px}
+</style>
+</head>
+<body>
+<header><h1>Vivaha AI</h1><p>Candidate Profile Details</p></header>
+
+<div class="container">
+
+<div class="card">
+<h2>{{ candidate.full_name }}</h2>
+<p><strong>Candidate ID:</strong> {{ candidate.candidate_id }}</p>
+<p><strong>Gender:</strong> {{ candidate.gender }}</p>
+<p><strong>Age:</strong> {{ candidate.age or 'Not provided' }}</p>
+<p><strong>Date of Birth:</strong> {{ candidate.date_of_birth or 'Not provided' }}</p>
+<p><strong>Height:</strong> {{ candidate.height_cm or 'Not provided' }}</p>
+<p><strong>Education:</strong> {{ candidate.education or 'Not provided' }}</p>
+<p><strong>Education Field:</strong> {{ candidate.education_field or 'Not provided' }}</p>
+<p><strong>Occupation:</strong> {{ candidate.occupation or 'Not provided' }}</p>
+<p><strong>Annual Salary:</strong> {{ candidate.annual_salary or 'Not provided' }}</p>
+<p><strong>City:</strong> {{ candidate.city or 'Not provided' }}</p>
+<p><strong>State:</strong> {{ candidate.state or 'Not provided' }}</p>
+<p><strong>Country:</strong> {{ candidate.country or 'Not provided' }}</p>
+<p><strong>Religion:</strong> {{ candidate.religion or 'Not provided' }}</p>
+<p><strong>Community:</strong> {{ candidate.community or 'Not provided' }}</p>
+<p><strong>Mother Tongue:</strong> {{ candidate.mother_tongue or 'Not provided' }}</p>
+<p><strong>Family Type:</strong> {{ candidate.family_type or 'Not provided' }}</p>
+<p><strong>Family Values:</strong> {{ candidate.family_values or 'Not provided' }}</p>
+<p><strong>Food Habit:</strong> {{ candidate.food_habit or 'Not provided' }}</p>
+<p><strong>Smoking:</strong> {{ candidate.smoking_habit or 'Not provided' }}</p>
+<p><strong>Drinking:</strong> {{ candidate.drinking_habit or 'Not provided' }}</p>
+<p><strong>Hobbies:</strong> {{ candidate.hobbies or 'Not provided' }}</p>
+<p><strong>Personality:</strong> {{ candidate.personality or 'Not provided' }}</p>
+<p><strong>Career Goals:</strong> {{ candidate.career_goals or 'Not provided' }}</p>
+<p><strong>Relationship Expectations:</strong> {{ candidate.relationship_expectations or 'Not provided' }}</p>
+<p><strong>Children Preference:</strong> {{ candidate.children_preference or 'Not provided' }}</p>
+<p><strong>Relocation:</strong> {{ candidate.relocation_preference or 'Not provided' }}</p>
+<p><strong>Marital Status:</strong> {{ candidate.marital_status }}</p>
+<p><strong>Profile Status:</strong> {{ candidate.profile_status }}</p>
+</div>
+
+<div class="card">
+<h2>Partner Preferences</h2>
+{% for key, value in candidate.preferences.items() %}
+<p><strong>{{ key.replace('_',' ').title() }}:</strong> {{ value if value is not none else 'Not provided' }}</p>
+{% else %}
+<p>No partner preferences recorded.</p>
+{% endfor %}
+</div>
+
+<div class="card">
+<h2>Horoscope Details</h2>
+{% for key, value in candidate.horoscope.items() %}
+<p><strong>{{ key.replace('_',' ').title() }}:</strong> {{ value if value is not none else 'Not provided' }}</p>
+{% else %}
+<p>No horoscope details recorded.</p>
+{% endfor %}
+</div>
+
+<a class="btn" href="{{ url_for('edit_candidate', candidate_id=candidate.candidate_id) }}">Edit Profile</a>
+<a class="btn" href="{{ url_for('candidates') }}">Back to Candidates</a>
+
+</div>
+</body>
+</html>

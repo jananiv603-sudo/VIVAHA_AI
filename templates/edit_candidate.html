@@ -1,0 +1,267 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edit Candidate - Vivaha AI</title>
+<style>
+body{font-family:Arial;background:#f7f3f8;margin:0;color:#333}
+header{background:#792b65;color:white;padding:20px;text-align:center}
+.container{max-width:950px;margin:25px auto;padding:15px}
+.card{background:white;padding:22px;margin-bottom:20px;border-radius:12px;box-shadow:0 2px 9px #ddd}
+h2{color:#792b65}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+label{display:block;font-weight:bold;margin-bottom:6px}
+input,select,textarea{width:100%;padding:10px;border:1px solid #ccc;border-radius:6px;box-sizing:border-box}
+.field{margin-bottom:12px}
+.full{grid-column:1/-1}
+button,.btn{background:#792b65;color:white;padding:12px 20px;border:0;border-radius:6px;text-decoration:none;cursor:pointer}
+.message{background:#ffe5e5;color:#a00000;padding:12px;margin-bottom:15px}
+.note{color:#666;font-size:13px}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.full{grid-column:auto}}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Vivaha AI</h1>
+<p>Edit Candidate Profile</p>
+</header>
+
+<div class="container">
+
+<h2>Edit: {{ candidate.full_name }}</h2>
+<p><strong>Candidate ID:</strong> {{ candidate.candidate_id }}</p>
+<p class="note">Candidate ID and gender cannot be changed here.</p>
+
+{% if error %}
+<div class="message">{{ error }}</div>
+{% endif %}
+
+{% set p = candidate.preferences %}
+{% set h = candidate.horoscope %}
+
+<form method="POST">
+
+<div class="card">
+<h2>1. Personal Information</h2>
+<div class="grid">
+
+{% set fields = [
+('full_name','Full Name',candidate.full_name,'text'),
+('date_of_birth','Date of Birth',candidate.date_of_birth,'date'),
+('height_cm','Height (cm)',candidate.height_cm,'number'),
+('education','Education',candidate.education,'text'),
+('education_field','Education Field',candidate.education_field,'text'),
+('occupation','Occupation',candidate.occupation,'text'),
+('annual_salary','Annual Salary',candidate.annual_salary,'number'),
+('city','City',candidate.city,'text'),
+('state','State',candidate.state,'text'),
+('country','Country',candidate.country,'text'),
+('religion','Religion',candidate.religion,'text'),
+('community','Community',candidate.community,'text'),
+('mother_tongue','Mother Tongue',candidate.mother_tongue,'text'),
+('family_values','Family Values',candidate.family_values,'text'),
+('hobbies','Hobbies',candidate.hobbies,'text'),
+('personality','Personality',candidate.personality,'text'),
+('career_goals','Career Goals',candidate.career_goals,'text'),
+('relationship_expectations','Relationship Expectations',candidate.relationship_expectations,'text')
+] %}
+
+{% for name,label,value,kind in fields %}
+<div class="field">
+<label>{{ label }}</label>
+<input type="{{ kind }}" name="{{ name }}"
+value="{{ value if value is not none else '' }}"
+{% if name == 'date_of_birth' %}required max="{{ today }}"{% endif %}
+{% if name == 'height_cm' %}min="100" max="250" step="0.1"{% endif %}
+{% if name == 'annual_salary' %}min="0" step="1000"{% endif %}>
+</div>
+{% endfor %}
+
+<div class="field">
+<label>Gender</label>
+<input value="{{ candidate.gender }}" disabled>
+</div>
+
+<div class="field">
+<label>Family Type</label>
+<select name="family_type">
+{% for option in ['Nuclear','Joint'] %}
+<option value="{{ option }}" {% if candidate.family_type == option %}selected{% endif %}>{{ option }}</option>
+{% endfor %}
+</select>
+</div>
+
+<div class="field">
+<label>Food Habit</label>
+<select name="food_habit">
+{% for option in ['Vegetarian','Non-Vegetarian','Eggetarian','Vegan'] %}
+<option value="{{ option }}" {% if candidate.food_habit == option %}selected{% endif %}>{{ option }}</option>
+{% endfor %}
+</select>
+</div>
+
+<div class="field">
+<label>Smoking Habit</label>
+<select name="smoking_habit">
+{% for option in ['No','Yes','Occasionally'] %}
+<option value="{{ option }}" {% if candidate.smoking_habit == option %}selected{% endif %}>{{ option }}</option>
+{% endfor %}
+</select>
+</div>
+
+<div class="field">
+<label>Drinking Habit</label>
+<select name="drinking_habit">
+{% for option in ['No','Yes','Occasionally'] %}
+<option value="{{ option }}" {% if candidate.drinking_habit == option %}selected{% endif %}>{{ option }}</option>
+{% endfor %}
+</select>
+</div>
+
+<div class="field">
+<label>Children Preference</label>
+<input name="children_preference" value="{{ candidate.children_preference or '' }}">
+</div>
+
+<div class="field">
+<label>Relocation Preference</label>
+<input name="relocation_preference" value="{{ candidate.relocation_preference or '' }}">
+</div>
+
+<div class="field">
+<label>Marital Status</label>
+<select name="marital_status">
+{% for option in ['Never Married','Divorced','Widowed'] %}
+<option value="{{ option }}" {% if candidate.marital_status == option %}selected{% endif %}>{{ option }}</option>
+{% endfor %}
+</select>
+</div>
+
+<div class="field">
+<label>Profile Status</label>
+<select name="profile_status">
+{% for option in ['Active','Inactive','Married','Blocked'] %}
+<option value="{{ option }}" {% if candidate.profile_status == option %}selected{% endif %}>{{ option }}</option>
+{% endfor %}
+</select>
+</div>
+
+</div>
+</div>
+
+<div class="card">
+<h2>2. Partner Preferences</h2>
+<div class="grid">
+
+{% set preference_fields = [
+('min_age','Minimum Age'),('max_age','Maximum Age'),
+('min_height_cm','Minimum Height'),('max_height_cm','Maximum Height'),
+('preferred_education','Preferred Education'),
+('preferred_occupation','Preferred Occupation'),
+('min_salary','Minimum Salary'),('max_salary','Maximum Salary'),
+('preferred_city','Preferred City'),
+('preferred_state','Preferred State'),
+('preferred_country','Preferred Country'),
+('preferred_religion','Preferred Religion'),
+('preferred_community','Preferred Community'),
+('preferred_mother_tongue','Preferred Mother Tongue'),
+('preferred_food_habit','Preferred Food Habit'),
+('smoking_preference','Smoking Preference'),
+('drinking_preference','Drinking Preference'),
+('preferred_family_type','Preferred Family Type'),
+('preferred_children','Children Preference'),
+('preferred_relocation','Relocation Preference'),
+('preferred_personality','Preferred Personality'),
+('preferred_hobbies','Preferred Hobbies')
+] %}
+
+{% for name,label in preference_fields %}
+<div class="field">
+<label>{{ label }}</label>
+<input name="{{ name }}"
+value="{{ p.get(name) if p.get(name) is not none else '' }}"
+{% if name in ['min_age','max_age'] %}type="number" min="18" max="100"{% elif name in ['min_height_cm','max_height_cm','min_salary','max_salary'] %}type="number" min="0" step="0.1"{% else %}type="text"{% endif %}>
+</div>
+{% endfor %}
+
+<div class="field full">
+<label>Other Expectations</label>
+<textarea name="other_expectations" rows="3">{{ p.get('other_expectations') or '' }}</textarea>
+</div>
+
+</div>
+</div>
+
+<div class="card">
+<h2>3. Horoscope / Jathagam Details</h2>
+<div class="grid">
+
+<div class="field">
+<label>Birth Time</label>
+<input type="time" name="birth_time" value="{{ h.get('birth_time') or '' }}">
+</div>
+
+<div class="field">
+<label>Birth Place</label>
+<input name="birth_place" value="{{ h.get('birth_place') or '' }}">
+</div>
+
+<div class="field">
+<label>Timezone</label>
+<input name="birth_timezone" value="{{ h.get('birth_timezone') or 'Asia/Kolkata' }}">
+</div>
+
+<div class="field">
+<label>Rasi</label>
+<input name="rasi" value="{{ h.get('rasi') or '' }}">
+</div>
+
+<div class="field">
+<label>Nakshatra</label>
+<input name="nakshatra" value="{{ h.get('nakshatra') or '' }}">
+</div>
+
+<div class="field">
+<label>Pada</label>
+<select name="pada">
+<option value="">Not provided</option>
+{% for n in [1,2,3,4] %}
+<option value="{{ n }}" {% if h.get('pada') == n %}selected{% endif %}>{{ n }}</option>
+{% endfor %}
+</select>
+</div>
+
+<div class="field">
+<label>Lagnam</label>
+<input name="lagnam" value="{{ h.get('lagnam') or '' }}">
+</div>
+
+<div class="field">
+<label>Sevvai Dosham</label>
+<select name="sevvai_dosham">
+{% for option in ['Not Assessed','Present','Absent','Cancelled'] %}
+<option value="{{ option }}" {% if h.get('sevvai_dosham') == option %}selected{% endif %}>{{ option }}</option>
+{% endfor %}
+</select>
+</div>
+
+<div class="field full">
+<label>Horoscope Notes</label>
+<textarea name="horoscope_notes" rows="3">{{ h.get('horoscope_notes') or '' }}</textarea>
+</div>
+
+</div>
+</div>
+
+<div class="card">
+<button type="submit">Save Changes</button>
+<a class="btn" href="{{ url_for('view_candidate', candidate_id=candidate.candidate_id) }}">Cancel</a>
+</div>
+
+</form>
+</div>
+</body>
+</html>

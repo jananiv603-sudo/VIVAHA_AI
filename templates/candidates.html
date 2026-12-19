@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manage Candidates - Vivaha AI</title>
+<style>
+body {font-family:Arial;background:#f7f3f8;margin:0;color:#333}
+header {background:#792b65;color:white;padding:22px;text-align:center}
+.container {max-width:1100px;margin:30px auto;padding:15px}
+.card {background:white;padding:22px;border-radius:12px;margin-bottom:20px;box-shadow:0 2px 10px #ddd}
+input,select {padding:11px;border:1px solid #ccc;border-radius:6px;margin:5px}
+button,.btn {background:#792b65;color:white;border:0;padding:10px 15px;border-radius:6px;cursor:pointer;text-decoration:none;display:inline-block}
+.delete {background:#b42318}
+table {width:100%;border-collapse:collapse;background:white}
+th,td {padding:12px;border-bottom:1px solid #ddd;text-align:left}
+th {background:#792b65;color:white}
+.actions {display:flex;gap:6px;flex-wrap:wrap}
+.message {background:#fce8e8;padding:12px;border-radius:6px}
+@media(max-width:700px){table{font-size:12px}th,td{padding:7px}}
+</style>
+</head>
+<body>
+<header>
+<h1>Vivaha AI</h1>
+<p>Candidate Management Dashboard</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h2>Candidate Management</h2>
+<p>Total matching records: <strong>{{ candidates|length }}</strong></p>
+<a class="btn" href="{{ url_for('register') }}">+ Register Candidate</a>
+</div>
+
+<div class="card">
+<h3>Search and Filter Candidates</h3>
+<form method="GET" action="{{ url_for('candidates') }}">
+<input name="search" value="{{ search }}" placeholder="Candidate ID, name or city">
+<select name="gender">
+<option value="All" {% if gender == 'All' %}selected{% endif %}>All Genders</option>
+<option value="Male" {% if gender == 'Male' %}selected{% endif %}>Boys</option>
+<option value="Female" {% if gender == 'Female' %}selected{% endif %}>Girls</option>
+</select>
+<select name="status">
+<option value="All" {% if status == 'All' %}selected{% endif %}>All Statuses</option>
+<option value="Active" {% if status == 'Active' %}selected{% endif %}>Active</option>
+<option value="Inactive" {% if status == 'Inactive' %}selected{% endif %}>Inactive</option>
+<option value="Married" {% if status == 'Married' %}selected{% endif %}>Married</option>
+<option value="Blocked" {% if status == 'Blocked' %}selected{% endif %}>Blocked</option>
+</select>
+<button type="submit">Search</button>
+<a class="btn" href="{{ url_for('candidates') }}">Clear</a>
+</form>
+</div>
+
+{% if error %}
+<div class="message">{{ error }}</div>
+{% endif %}
+
+<div class="card">
+<h3>Registered Candidates</h3>
+
+{% if candidates %}
+<div style="overflow-x:auto">
+<table>
+<thead>
+<tr>
+<th>Candidate ID</th>
+<th>Name</th>
+<th>Gender</th>
+<th>Age</th>
+<th>City</th>
+<th>Status</th>
+<th>Actions</th>
+</tr>
+</thead>
+<tbody>
+{% for candidate in candidates %}
+<tr>
+<td><strong>{{ candidate.candidate_id }}</strong></td>
+<td>{{ candidate.full_name }}</td>
+<td>{{ candidate.gender }}</td>
+<td>{{ candidate.age or '—' }}</td>
+<td>{{ candidate.city or '—' }}</td>
+<td>{{ candidate.profile_status }}</td>
+<td>
+<div class="actions">
+<a class="btn" href="{{ url_for('view_candidate', candidate_id=candidate.candidate_id) }}">View</a>
+<a class="btn" href="{{ url_for('edit_candidate', candidate_id=candidate.candidate_id) }}">Edit</a>
+<form method="POST"
+action="{{ url_for('remove_candidate', candidate_id=candidate.candidate_id) }}"
+onsubmit="return confirm('Permanently delete this candidate and their linked records?');">
+<button class="delete" type="submit">Delete</button>
+</form>
+</div>
+</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+{% else %}
+<p>No candidates found. Try another search.</p>
+{% endif %}
+</div>
+
+<p><a href="{{ url_for('home') }}">Back to Home</a></p>
+</div>
+</body>
+</html>
