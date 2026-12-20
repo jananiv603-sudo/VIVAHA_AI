@@ -114,43 +114,42 @@ VIVAHA_AI/
 ├── requirements.txt
 └── test_matching.py
 ```
-## Screenshots
-
-### 1. Project Folder Structure
+Screenshots
+1. Project Folder Structure
 
 This screenshot shows the complete VIVAHA AI project folder structure, including the Python files, database, frontend files, static resources, and screenshots folder.
 
-![Project Folder Structure](screenshots/project-structure.jpeg)
+📸 [View Project Folder Structure Screenshot](screenshots/project-structure.jpeg)
 
-### 2. Home Page
+2. Home Page
 
 The home page introduces the VIVAHA AI Matrimonial Matching System. It displays the matching criteria and their weights, along with navigation options for candidate registration, candidate management, and compatibility testing.
 
-![Home Page](screenshots/home-page.jpeg)
+📸 [View Home Page Screenshot](screenshots/home-page.jpeg)
 
-### 3. Candidate Registration
+3. Candidate Registration
 
 This screenshot shows the candidate registration form, where users can enter their personal details, educational qualifications, occupation, salary, location, interests, lifestyle, and partner preferences.
 
-![Candidate Registration](screenshots/registration.jpeg)
+📸 [View Candidate Registration Screenshot](screenshots/registration.jpeg)
 
-### 4. Horoscope Details
+4. Horoscope Details
 
 This section displays the horoscope or Jathagam details collected during candidate registration. These details are used as part of the traditional horoscope compatibility assessment, including the 10 Porutham matching system.
 
-![Horoscope Details](screenshots/horoscope.jpeg)
+📸 [View Horoscope Details Screenshot](screenshots/horoscope.jpeg)
 
-### 5. Candidate Management
+5. Candidate Management
 
-This screenshot demonstrates the candidate management page, where registered candidate records can be viewed and managed. It helps users access the stored candidate information.
+This screenshot demonstrates the candidate management page, where registered candidate records can be viewed and managed.
 
-![Candidate Management](screenshots/candidate-management.jpeg)
+📸 [View Candidate Management Screenshot](screenshots/candidate-management.jpeg)
 
-### 6. Compatibility Testing and Results
+6. Compatibility Testing and Results
 
-This screenshot displays the compatibility testing results, showing the selected candidate and ranked matching profiles. It includes overall compatibility scores and individual matching component details to help identify suitable matrimonial partners.
+This screenshot displays the compatibility testing results, showing the selected candidate and ranked matching profiles. It includes overall compatibility scores and individual matching component details.
 
-![Compatibility Testing](screenshots/compatibility-testing.jpeg)
+📸 [View Compatibility Testing Screenshot](screenshots/compatibility-testing.jpeg)
 
 ## How to Run
 
